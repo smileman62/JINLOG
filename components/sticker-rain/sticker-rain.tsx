@@ -1,10 +1,9 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   createInitialRainStickers,
-  createRainSticker,
   pickRandomSource,
   type RainSticker,
 } from "@/lib/stickers/rain-config";
@@ -12,11 +11,9 @@ import styles from "./sticker-rain.module.css";
 
 export function StickerRain() {
   const [isRainEnabled, setIsRainEnabled] = useState(true);
-  const [rainStickers, setRainStickers] = useState<RainSticker[]>([]);
-
-  useEffect(() => {
-    setRainStickers(createInitialRainStickers());
-  }, []);
+  const [rainStickers, setRainStickers] = useState<RainSticker[]>(() =>
+    createInitialRainStickers(),
+  );
 
   const handleStickerCycle = (stickerId: number) => {
     setRainStickers((prev) => {

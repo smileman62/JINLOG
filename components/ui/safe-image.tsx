@@ -5,16 +5,13 @@ import { useEffect, useState } from "react";
 import { REPLACE_IMAGE } from "@/lib/images";
 
 type SafeImageProps = Omit<ImageProps, "src" | "onError"> & {
-  src?: ImageProps["src"] | null;
+  src?: string | null;
 };
 
-function resolveSrc(src: SafeImageProps["src"]): string {
+function resolveSrc(src: string | null | undefined): string {
   if (!src) return REPLACE_IMAGE;
-  if (typeof src === "string") {
-    const trimmed = src.trim();
-    return trimmed.length > 0 ? trimmed : REPLACE_IMAGE;
-  }
-  return src.src || REPLACE_IMAGE;
+  const trimmed = src.trim();
+  return trimmed.length > 0 ? trimmed : REPLACE_IMAGE;
 }
 
 /** src가 없거나 로드에 실패하면 `replaceImage.png`로 대체한다. */

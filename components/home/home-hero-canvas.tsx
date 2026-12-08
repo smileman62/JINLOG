@@ -32,7 +32,7 @@ export function HomeHeroCanvas({ className }: HomeHeroCanvasProps) {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionQuery.matches) return;
 
-    let particleCount = getParticleCount(window.innerWidth);
+    const particleCount = getParticleCount(window.innerWidth);
     let spread = spreadForViewport(window.innerWidth, window.innerHeight);
 
     const scene = new THREE.Scene();
@@ -149,7 +149,8 @@ export function HomeHeroCanvas({ className }: HomeHeroCanvasProps) {
       pointer.x += (pointer.targetX - pointer.x) * 0.08;
       pointer.y += (pointer.targetY - pointer.y) * 0.08;
 
-      const positionAttr = geometry.attributes.position as THREE.BufferAttribute;
+      const positionAttr = geometry.attributes
+        .position as THREE.BufferAttribute;
       const posArray = positionAttr.array as Float32Array;
       const time = performance.now() * 0.0003;
 

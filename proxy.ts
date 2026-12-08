@@ -4,7 +4,7 @@ import {
   LANDING_HERO_HEADER,
 } from "@/lib/blog/landing-hero-session";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const existing = request.cookies.get(LANDING_HERO_COOKIE)?.value;
   const seed = existing ?? String(Math.floor(Math.random() * 1_000_000));
 
