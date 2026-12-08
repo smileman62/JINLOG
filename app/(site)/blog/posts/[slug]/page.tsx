@@ -5,15 +5,16 @@ import { notFound } from "next/navigation";
 import { BlogPostHeader } from "@/components/blog/blog-post-header";
 import { MDXContent } from "@/components/blog/mdx-content";
 import { getAllPosts } from "@/lib/blog/data";
-import { normalizeRouteSlug, toRouteSlug, toVeliteSlug } from "@/lib/blog/slug";
+import { normalizePostSlug } from "@/lib/blog/slug";
+import { getPostPath } from "@/lib/blog/url";
 
 type BlogDetailPageProps = {
-  params: Promise<{ slug: string | string[] }>;
+  params: Promise<{ slug: string }>;
 };
 
 function getPostBySlug(slug: string | string[]) {
-  const veliteSlug = toVeliteSlug(normalizeRouteSlug(slug));
-  return getAllPosts().find((post) => post.slug === veliteSlug);
+  const postSlug = normalizePostSlug(slug);
+  return getAllPosts().find((post) => post.slug === postSlug);
 }
 
 export async function generateMetadata(
@@ -23,18 +24,28 @@ export async function generateMetadata(
   const post = getPostBySlug(slug);
   if (!post) return {};
 
+  const path = getPostPath(post.slug);
+
   return {
     title: post.title,
     description: post.description,
     alternates: {
-      canonical: `/blog/${post.slug}`,
+      canonical: path,
+    },
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      url: path,
+      type: "article",
+      publishedTime: post.publishedAt,
+      tags: post.tags,
     },
   };
 }
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({
-    slug: toRouteSlug(post.slug),
+    slug: post.slug,
   }));
 }
 

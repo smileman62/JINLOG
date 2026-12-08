@@ -13,16 +13,26 @@ const jinlogDark = JSON.parse(
 const posts = defineCollection({
   name: "Post",
   pattern: "posts/**/*.mdx",
-  schema: s.object({
-    title: s.string(),
-    description: s.string(),
-    date: s.isodate(),
-    tags: s.array(s.string()),
-    published: s.boolean(),
-    cover: s.string().optional(),
-    body: s.mdx(),
-    slug: s.path(),
-  }),
+  schema: s
+    .object({
+      title: s.string(),
+      description: s.string(),
+      date: s.isodate(),
+      tags: s.array(s.string()),
+      published: s.boolean(),
+      cover: s.string().optional(),
+      body: s.mdx(),
+      slug: s.path(),
+    })
+    .transform((data) => {
+      const segments = data.slug.split("/").filter(Boolean);
+      const fileSlug = segments[segments.length - 1] ?? data.slug;
+
+      return {
+        ...data,
+        slug: fileSlug,
+      };
+    }),
 });
 
 export default defineConfig({

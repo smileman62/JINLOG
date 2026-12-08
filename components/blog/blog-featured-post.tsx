@@ -3,6 +3,7 @@
 import type { BlogPost } from "@/lib/blog/types";
 import Image from "next/image";
 import Link from "next/link";
+import { getPostPath } from "@/lib/blog/url";
 import { useState } from "react";
 import enter from "@/components/blog/blog-enter.module.css";
 import { categoryHeroImage, categoryLabels } from "@/lib/blog/constants";
@@ -80,7 +81,7 @@ function FeaturedMobileCard({
 }) {
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={getPostPath(post.slug)}
       className="group relative flex min-h-[280px] flex-col overflow-hidden rounded-[28px] bg-[#141414] p-[26px] text-white shadow-[0_12px_40px_rgba(15,15,15,0.14)] transition-[transform,box-shadow] duration-300 active:scale-[0.985] md:hidden"
     >
       <span className="inline-flex w-fit items-center gap-[6px] rounded-full bg-white/[0.06] px-[10px] py-[5px] text-[10px] font-semibold tracking-[0.12em] text-zinc-400 uppercase">
@@ -141,7 +142,7 @@ function FeaturedDesktopCard({
       <div className="grid md:min-h-[300px] md:grid-cols-[1.6fr_0.85fr] lg:min-h-[340px]">
         <div className="relative z-10 flex flex-col justify-center px-[36px] py-[36px] lg:px-[48px] lg:py-[40px]">
           <h1 className="max-w-[600px] break-keep text-[34px] font-extrabold leading-[1.25] tracking-[-0.03em] lg:text-[40px]">
-            <Link href={`/blog/${post.slug}`} className="hover:opacity-90">
+            <Link href={getPostPath(post.slug)} className="hover:opacity-90">
               <TitleWithHighlight title={post.title} />
             </Link>
           </h1>
@@ -165,7 +166,7 @@ function FeaturedDesktopCard({
           </div>
 
           <Link
-            href={`/blog/${post.slug}`}
+            href={getPostPath(post.slug)}
             className="mt-[28px] inline-flex w-fit items-center gap-[8px] rounded-full border border-white/70 px-[22px] py-[11px] text-[14px] font-semibold text-white transition-[background,transform] duration-200 hover:scale-[1.02] hover:bg-white/10"
           >
             글 읽기 →

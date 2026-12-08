@@ -2,6 +2,7 @@ import type { BlogPost } from "@/lib/blog/types";
 import Link from "next/link";
 import { categoryLabels } from "@/lib/blog/constants";
 import { formatDateLong } from "@/lib/blog/format";
+import { getPostPath } from "@/lib/blog/url";
 
 type BlogPostListProps = {
   posts: BlogPost[];
@@ -38,7 +39,7 @@ export function BlogPostList({ posts }: BlogPostListProps) {
               </time>
             </div>
             <Link
-              href={`/blog/${post.slug}`}
+              href={getPostPath(post.slug)}
               className="absolute bottom-6 right-0 whitespace-nowrap text-[11px] font-medium leading-none text-sky-600 transition-opacity duration-200 hover:underline sm:opacity-0 sm:group-hover:opacity-100 sm:text-xs dark:text-sky-400"
             >
               자세히 보기<span className="ml-0.5">&gt;</span>

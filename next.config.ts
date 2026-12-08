@@ -35,6 +35,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/blog/posts/tistory/:slug",
+        destination: "/blog/posts/:slug",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default async function config(): Promise<NextConfig> {

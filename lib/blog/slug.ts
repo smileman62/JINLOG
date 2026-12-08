@@ -1,5 +1,3 @@
-const POSTS_ROUTE_PREFIX = "posts/";
-
 function decodeSlugPart(part: string): string {
   try {
     return decodeURIComponent(part);
@@ -8,7 +6,8 @@ function decodeSlugPart(part: string): string {
   }
 }
 
-export function normalizeRouteSlug(slug: string | string[]): string[] {
+/** 라우트 params → 단일 글 slug */
+export function normalizePostSlug(slug: string | string[]): string {
   const parts =
     typeof slug === "string"
       ? slug.split("/").filter(Boolean)
@@ -16,16 +15,6 @@ export function normalizeRouteSlug(slug: string | string[]): string[] {
         ? slug[0].split("/").filter(Boolean)
         : slug;
 
-  return parts.map(decodeSlugPart);
-}
-
-export function toVeliteSlug(routeSlugParts: string[]): string {
-  return `${POSTS_ROUTE_PREFIX}${routeSlugParts.join("/")}`;
-}
-
-export function toRouteSlug(veliteSlug: string): string[] {
-  const withoutPrefix = veliteSlug.startsWith(POSTS_ROUTE_PREFIX)
-    ? veliteSlug.slice(POSTS_ROUTE_PREFIX.length)
-    : veliteSlug;
-  return withoutPrefix.split("/").filter(Boolean);
+  const decoded = parts.map(decodeSlugPart);
+  return decoded[decoded.length - 1] ?? "";
 }
