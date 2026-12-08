@@ -31,7 +31,7 @@ export function BlogLandingCard({ post }: BlogLandingCardProps) {
           >
             {categoryLabels[post.category]}
           </span>
-          <h2 className={`${styles.cardTitle} line-clamp-3 break-keep`}>
+          <h2 className={`${styles.cardTitle} line-clamp-2 break-keep`}>
             {post.title}
           </h2>
           <p className={`${styles.cardDescription} line-clamp-3 break-keep`}>

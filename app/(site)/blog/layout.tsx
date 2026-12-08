@@ -1,7 +1,14 @@
+import { StickerRain } from "@/components/sticker-rain/sticker-rain";
+
 export default function BlogLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="relative z-10">{children}</div>;
+  return (
+    <>
+      <StickerRain />
+      <div className="relative z-10">{children}</div>
+    </>
+  );
 }

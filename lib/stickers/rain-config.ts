@@ -30,6 +30,7 @@ export type RainSticker = {
   drift: number;
   rotate: number;
   opacity: number;
+  side: "left" | "right";
 };
 
 export function shuffle<T>(items: T[]) {
@@ -41,17 +42,22 @@ export function shuffle<T>(items: T[]) {
   return arr;
 }
 
-export function createRainSticker(id: number, src: string): RainSticker {
+export function createRainSticker(
+  id: number,
+  src: string,
+  side: "left" | "right",
+): RainSticker {
   return {
     id,
     src,
-    left: 2 + Math.random() * 80,
-    size: 50 + Math.random() * 20,
+    side,
+    left: 8 + Math.random() * 70,
+    size: 48 + Math.random() * 22,
     duration: 20 + Math.random() * 50,
     delay: Math.random() * 12,
-    drift: -14 + Math.random() * 28,
+    drift: -10 + Math.random() * 20,
     rotate: -10 + Math.random() * 20,
-    opacity: 0.15 + Math.random() * 0.18,
+    opacity: 0.16 + Math.random() * 0.18,
   };
 }
 
@@ -61,9 +67,22 @@ export function pickRandomSource(excluding: Set<string>) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-export function createInitialRainStickers(count = 8) {
+export function createInitialRainStickers(countPerSide = 5) {
   const shuffledSources = shuffle(rainStickerSources);
-  return Array.from({ length: count }, (_, idx) =>
-    createRainSticker(idx, shuffledSources[idx % shuffledSources.length]),
-  );
+  const stickers: RainSticker[] = [];
+
+  for (let i = 0; i < countPerSide; i += 1) {
+    stickers.push(
+      createRainSticker(i, shuffledSources[i % shuffledSources.length], "left"),
+    );
+    stickers.push(
+      createRainSticker(
+        i + countPerSide,
+        shuffledSources[(i + countPerSide) % shuffledSources.length],
+        "right",
+      ),
+    );
+  }
+
+  return stickers;
 }

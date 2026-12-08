@@ -395,6 +395,7 @@
 }
 
 .sortLabel {
+  display: none;
   flex-shrink: 0;
   border-radius: 999px;
   border: 1px solid var(--landing-border);
@@ -403,6 +404,12 @@
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--landing-muted);
+}
+
+@media (min-width: 900px) {
+  .sortLabel {
+    display: inline-flex;
+  }
 }
 
 .grid {
@@ -471,12 +478,30 @@
 }
 
 .cardTitle {
-  min-height: calc(1.35em * 3);
-  font-size: 1.2rem;
+  min-height: calc(1.35em * 2);
+  font-size: 1.55rem;
   font-weight: 800;
   line-height: 1.35;
   letter-spacing: -0.03em;
   color: #111827;
+}
+
+@media (min-width: 640px) {
+  .cardTitle {
+    font-size: 1.42rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .cardTitle {
+    font-size: 1.32rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cardTitle {
+    font-size: 1.2rem;
+  }
 }
 
 :global(.dark) .cardTitle {

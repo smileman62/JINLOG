@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BlogGiscus } from "@/components/blog/blog-giscus";
 import { BlogPostHeader } from "@/components/blog/blog-post-header";
+import { BlogRelatedPosts } from "@/components/blog/blog-related-posts";
 import { MDXContent } from "@/components/blog/mdx-content";
 import { getAllPosts } from "@/lib/blog/data";
+import { getRelatedPosts } from "@/lib/blog/related";
 import { normalizePostSlug } from "@/lib/blog/slug";
 import { getPostPath } from "@/lib/blog/url";
 
@@ -55,6 +58,8 @@ export default async function BlogDetailPage(props: BlogDetailPageProps) {
 
   if (!post) notFound();
 
+  const relatedPosts = getRelatedPosts(post, getAllPosts());
+
   return (
     <article className="mx-auto max-w-3xl">
       <Link
@@ -81,8 +86,13 @@ export default async function BlogDetailPage(props: BlogDetailPageProps) {
           </div>
         ) : null}
 
-        <div className="pb-12">
+        <div>
           <MDXContent code={post.body} />
+        </div>
+
+        <div className="space-y-10 border-t border-zinc-200 pt-10 pb-12 dark:border-zinc-800">
+          <BlogRelatedPosts posts={relatedPosts} />
+          <BlogGiscus />
         </div>
       </div>
     </article>

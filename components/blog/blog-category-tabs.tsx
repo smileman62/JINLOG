@@ -17,7 +17,7 @@ type BlogCategoryTabsProps = {
 export function BlogCategoryTabs({ active }: BlogCategoryTabsProps) {
   return (
     <div
-      className="flex flex-wrap gap-2"
+      className="flex flex-nowrap gap-2 overflow-x-auto overscroll-x-contain pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
       role="tablist"
       aria-label="블로그 카테고리"
     >
@@ -32,7 +32,7 @@ export function BlogCategoryTabs({ active }: BlogCategoryTabsProps) {
             scroll={false}
             role="tab"
             aria-selected={isActive}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+            className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
               isActive
                 ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
                 : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"

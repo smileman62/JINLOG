@@ -2,7 +2,17 @@
   position: fixed;
   inset: 0;
   z-index: 0;
+  display: flex;
+  justify-content: space-between;
   pointer-events: none;
+  overflow: hidden;
+}
+
+/* blog-landing .page(max-width: 1120px) 양옆 여백에만 떨어뜨림 */
+.rainGutter {
+  position: relative;
+  height: 100%;
+  width: max(0px, calc((100vw - 1120px) / 2));
   overflow: hidden;
 }
 
@@ -18,23 +28,77 @@
 }
 
 .rainToggle {
+  --toggle-accent: #5b8def;
+  --toggle-accent-soft: #e8f0fe;
+  --toggle-surface: #ffffff;
+  --toggle-border: rgba(15, 23, 42, 0.08);
+  --toggle-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --toggle-text: #4b5563;
+
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
   z-index: 50;
-  border-radius: 9999px;
-  border: 1px solid rgba(24, 24, 27, 0.2);
-  background: rgba(20, 20, 20, 0.88);
-  padding: 0.5rem 0.85rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #c9f135;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--toggle-border);
+  background: var(--toggle-surface);
+  padding: 0.65rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--toggle-text);
   cursor: pointer;
-  backdrop-filter: blur(4px);
+  box-shadow: var(--toggle-shadow);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+:global(.dark) .rainToggle {
+  --toggle-accent: #7ba3f5;
+  --toggle-accent-soft: rgba(91, 141, 239, 0.16);
+  --toggle-surface: rgba(18, 21, 28, 0.92);
+  --toggle-border: rgba(255, 255, 255, 0.1);
+  --toggle-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --toggle-text: #d4d4d8;
 }
 
 .rainToggle:hover {
-  opacity: 0.9;
+  transform: translateY(-1px);
+  border-color: rgba(91, 141, 239, 0.35);
+  color: var(--toggle-accent);
+}
+
+.rainToggleActive {
+  background: var(--toggle-accent-soft);
+  border-color: transparent;
+  color: var(--toggle-accent);
+}
+
+.rainToggleActive:hover {
+  border-color: transparent;
+  color: var(--toggle-accent);
+}
+
+.rainToggleDot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.rainToggleActive .rainToggleDot {
+  opacity: 1;
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--toggle-accent) 22%, transparent);
 }
 
 @keyframes rainFall {
@@ -47,11 +111,10 @@
   }
 }
 
-@media (max-width: 767px) {
+/* 모바일·좁은 화면: 스티커 비 비활성 */
+@media (max-width: 899px) {
+  .rainLayer,
   .rainToggle {
-    right: 0.75rem;
-    bottom: 0.75rem;
-    font-size: 0.7rem;
-    padding: 0.45rem 0.75rem;
+    display: none;
   }
 }
