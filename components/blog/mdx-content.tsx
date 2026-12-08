@@ -55,27 +55,33 @@ const sharedComponents = {
   },
   h1: (props: ComponentPropsWithoutRef<"h1">) => (
     <h1
-      className="mb-10 scroll-mb-20 text-2xl font-bold tracking-tight first:mb-0 sm:text-3xl"
+      className="mt-10 mb-10 scroll-mb-20 text-3xl font-bold tracking-tight first:mt-0 sm:text-4xl"
       {...props}
     />
   ),
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <h2
-      className="mt-14 mb-3.5 scroll-mb-20 text-xl font-bold tracking-tight first:mb-0 first:border-t-0 first:pt-0 sm:text-2xl dark:border-zinc-800"
+      className="mt-10 mb-3.5 scroll-mb-20 text-2xl font-bold tracking-tight first:mt-0 sm:text-3xl dark:border-zinc-800"
       {...props}
     />
   ),
   h3: (props: ComponentPropsWithoutRef<"h3">) => (
     <h3
-      className="mb-8 scroll-mb-20 text-lg font-semibold tracking-tight sm:text-xl"
+      className="mt-8 mb-8 scroll-mb-20 text-xl font-semibold tracking-tight first:mt-0 sm:text-2xl"
       {...props}
     />
   ),
   h4: (props: ComponentPropsWithoutRef<"h4">) => (
-    <h4 className="mb-6 scroll-mb-20 text-base font-semibold" {...props} />
+    <h4
+      className="mt-6 mb-6 scroll-mb-20 text-lg font-semibold first:mt-0"
+      {...props}
+    />
   ),
   p: (props: ComponentPropsWithoutRef<"p">) => (
-    <p className="mb-7 leading-6 text-zinc-700 dark:text-zinc-300" {...props} />
+    <p
+      className="mb-4 text-[1.05rem] leading-7 text-zinc-700 dark:text-zinc-300"
+      {...props}
+    />
   ),
   ul: (props: ComponentPropsWithoutRef<"ul">) => (
     <ul
@@ -99,7 +105,7 @@ const sharedComponents = {
     />
   ),
   hr: (props: ComponentPropsWithoutRef<"hr">) => (
-    <hr className="my-19 border-zinc-200 dark:border-zinc-800" {...props} />
+    <hr className="my-8 border-zinc-200 dark:border-zinc-800" {...props} />
   ),
   table: (props: ComponentPropsWithoutRef<"table">) => (
     <div className="mb-6 overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">

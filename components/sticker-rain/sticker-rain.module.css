@@ -12,7 +12,7 @@
 .rainGutter {
   position: relative;
   height: 100%;
-  width: max(0px, calc((100vw - 1120px) / 2));
+  width: max(0px, calc((100vw - 1220px) / 2));
   overflow: hidden;
 }
 

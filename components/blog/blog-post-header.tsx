@@ -8,7 +8,7 @@ type BlogPostHeaderProps = {
 
 export function BlogPostHeader({ post }: BlogPostHeaderProps) {
   return (
-    <header className="space-y-4 border-b border-zinc-200 pb-8 dark:border-zinc-800">
+    <header className="space-y-4 border-b border-zinc-200 pb-4 dark:border-zinc-800">
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="inline-flex rounded-md bg-zinc-100 px-2 py-0.5 font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
           {categoryLabels[post.category]}

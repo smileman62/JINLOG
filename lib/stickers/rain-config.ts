@@ -51,11 +51,12 @@ export function createRainSticker(
     id,
     src,
     side,
-    left: 8 + Math.random() * 70,
-    size: 48 + Math.random() * 22,
+    // 거터 가장자리에서만 살짝 안쪽으로 (기존 8~78% → 12~72%)
+    left: 12 + Math.random() * 60,
+    size: 48 + Math.random() * 20,
     duration: 20 + Math.random() * 50,
     delay: Math.random() * 12,
-    drift: -10 + Math.random() * 20,
+    drift: -8 + Math.random() * 16,
     rotate: -10 + Math.random() * 20,
     opacity: 0.16 + Math.random() * 0.18,
   };

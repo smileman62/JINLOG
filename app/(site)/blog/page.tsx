@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { BlogLanding } from "@/components/blog/landing/blog-landing";
 import { JsonLd } from "@/components/seo/json-ld";
+import { StickerRain } from "@/components/sticker-rain/sticker-rain";
 import { getAllPosts } from "@/lib/blog/data";
 import { pickLandingHeroImage } from "@/lib/blog/landing-images";
 import { getBlogProfileImage } from "@/lib/blog/profile-image";
@@ -41,12 +42,15 @@ export default async function BlogLandingPage() {
 
   return (
     <>
-      <JsonLd data={blogPageJsonLd()} />
-      <BlogLanding
-        posts={posts}
-        heroImageSrc={heroImageSrc}
-        profileImageSrc={profileImageSrc}
-      />
+      <StickerRain />
+      <div className="relative z-10">
+        <JsonLd data={blogPageJsonLd()} />
+        <BlogLanding
+          posts={posts}
+          heroImageSrc={heroImageSrc}
+          profileImageSrc={profileImageSrc}
+        />
+      </div>
     </>
   );
 }

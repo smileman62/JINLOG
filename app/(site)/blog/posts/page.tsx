@@ -61,7 +61,7 @@ export default async function BlogPostsPage(props: PageProps<"/blog/posts">) {
   );
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="mx-auto -mt-4 max-w-2xl space-y-8 sm:-mt-12">
       <JsonLd data={blogPostsPageJsonLd()} />
       <BlogHero
         imageSrc={categoryHeroImage[category]}

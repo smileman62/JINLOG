@@ -18,33 +18,32 @@ export function BlogPostList({ posts }: BlogPostListProps) {
   }
 
   return (
-    <ul className="divide-y divide-black border-y border-black dark:divide-zinc-400 dark:border-zinc-400">
+    <ul className="space-y-3">
       {posts.map((post) => (
-        <li key={post.slug} className="group px-2 sm:px-4">
-          <article className="relative py-7 transition-colors">
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">
-              <span className="inline-flex rounded-md bg-zinc-100 px-2 py-0.5 font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
-                {categoryLabels[post.category]}
-              </span>
-            </div>
-            <h2 className="mt-3 text-lg font-semibold leading-snug text-foreground">
-              {post.title}
-            </h2>
-            <p className="mt-2 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-300">
-              {post.description}
-            </p>
-            <div className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
-              <time dateTime={post.publishedAt} className="text-sm">
-                {formatDateLong(post.publishedAt)}
-              </time>
-            </div>
-            <Link
-              href={getPostPath(post.slug)}
-              className="absolute bottom-6 right-0 whitespace-nowrap text-[11px] font-medium leading-none text-sky-600 transition-opacity duration-200 hover:underline sm:opacity-0 sm:group-hover:opacity-100 sm:text-xs dark:text-sky-400"
-            >
-              자세히 보기<span className="ml-0.5">&gt;</span>
-            </Link>
-          </article>
+        <li key={post.slug}>
+          <Link
+            href={getPostPath(post.slug)}
+            className="group block rounded-2xl border border-zinc-200/80 bg-white px-4 py-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] transition-[transform,border-color,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#5b8def]/35 hover:shadow-[0_16px_36px_rgba(15,23,42,0.1)] sm:px-5 dark:border-zinc-800 dark:bg-[#12151c] dark:shadow-[0_12px_32px_rgba(0,0,0,0.28)] dark:hover:border-[#7ba3f5]/35 dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.35)]"
+          >
+            <article>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                <span className="inline-flex rounded-full bg-[#e8f0fe] px-2.5 py-0.5 font-bold text-[#5b8def] dark:bg-[rgba(91,141,239,0.16)] dark:text-[#7ba3f5]">
+                  {categoryLabels[post.category]}
+                </span>
+              </div>
+              <h2 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-[#5b8def] dark:group-hover:text-[#7ba3f5]">
+                {post.title}
+              </h2>
+              <p className="mt-2 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-300">
+                {post.description}
+              </p>
+              <div className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+                <time dateTime={post.publishedAt}>
+                  {formatDateLong(post.publishedAt)}
+                </time>
+              </div>
+            </article>
+          </Link>
         </li>
       ))}
     </ul>

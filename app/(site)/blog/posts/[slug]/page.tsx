@@ -61,7 +61,7 @@ export default async function BlogDetailPage(props: BlogDetailPageProps) {
   const relatedPosts = getRelatedPosts(post, getAllPosts());
 
   return (
-    <article className="mx-auto max-w-3xl">
+    <article className="mx-auto max-w-2xl">
       <Link
         href="/blog"
         className="inline-flex items-center gap-1 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"

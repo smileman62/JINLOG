@@ -1,6 +1,5 @@
 "use client";
 
-import { StickerRain } from "@/components/sticker-rain/sticker-rain";
 import styles from "@/components/home/home-profile.module.css";
 
 export function HomeProfile() {
@@ -12,8 +11,6 @@ export function HomeProfile() {
     <section
       className={`${styles.section} w-full px-3 py-6 pb-28 sm:px-6 sm:py-8 sm:pb-32 md:pb-36`}
     >
-      <StickerRain />
-
       <div className={styles.board}>
         <div
           className={`${styles.sticker} ${styles.now} rounded-xl bg-[#1a1a2e] px-4 py-3 text-white`}
