@@ -1,13 +1,4 @@
 import type { NextConfig } from "next";
-import { build } from "velite";
-
-const isBuild = process.argv.includes("build");
-
-async function ensureVelite() {
-  if (!isBuild || process.env.VELITE_STARTED) return;
-  process.env.VELITE_STARTED = "1";
-  await build({ watch: false, clean: true });
-}
 
 const nextConfig: NextConfig = {
   images: {
@@ -46,7 +37,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default async function config(): Promise<NextConfig> {
-  await ensureVelite();
-  return nextConfig;
-}
+export default nextConfig;
