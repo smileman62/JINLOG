@@ -1,7 +1,7 @@
 "use client";
 
 import type { BlogPost } from "@/lib/blog/types";
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/safe-image";
 import Link from "next/link";
 import { getPostPath } from "@/lib/blog/url";
 import { useState } from "react";
@@ -174,7 +174,7 @@ function FeaturedDesktopCard({
         </div>
 
         <div className="relative min-h-[220px] md:min-h-full">
-          <Image
+          <SafeImage
             key={coverSrc}
             src={coverSrc}
             alt={`${post.title} 대표 이미지`}

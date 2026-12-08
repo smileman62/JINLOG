@@ -1,28 +1,16 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import { SafeImage } from "@/components/ui/safe-image";
 
 export function ProfilePhoto() {
-  const [failed, setFailed] = useState(false);
-
-  if (failed) {
-    return (
-      <span className="flex h-full w-full items-center justify-center text-lg font-semibold text-zinc-500 dark:text-zinc-400">
-        김
-      </span>
-    );
-  }
-
   return (
-    <Image
-      src="/images/profile.jpg"
+    <SafeImage
+      src="/images/profile.png"
       alt="김진성 프로필"
       fill
       className="object-cover"
-      sizes="128px"
+      sizes="200px"
       priority
-      onError={() => setFailed(true)}
     />
   );
 }
