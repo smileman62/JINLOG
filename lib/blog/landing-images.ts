@@ -23,16 +23,9 @@ export function getLandingHeroImages(): string[] {
     .map((file) => `/images/blog/landing/${file}`);
 }
 
-/** seed가 있으면 같은 값을 유지하고, 없으면 랜덤. 이미지 없으면 대체 이미지. */
-export function pickLandingHeroImage(seed?: string | null): string {
+/** 요청마다 히어로 이미지 하나를 랜덤으로 고른다. 없으면 대체 이미지. */
+export function pickLandingHeroImage(): string {
   const images = getLandingHeroImages();
   if (images.length === 0) return REPLACE_IMAGE;
-
-  if (seed == null || seed === "") {
-    return images[Math.floor(Math.random() * images.length)] ?? REPLACE_IMAGE;
-  }
-
-  const parsed = Number.parseInt(seed, 10);
-  const index = Number.isFinite(parsed) ? Math.abs(parsed) % images.length : 0;
-  return images[index] ?? REPLACE_IMAGE;
+  return images[Math.floor(Math.random() * images.length)] ?? REPLACE_IMAGE;
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cookies, headers } from "next/headers";
+import { connection } from "next/server";
 import { BlogLanding } from "@/components/blog/landing/blog-landing";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getAllPosts } from "@/lib/blog/data";
@@ -7,10 +7,6 @@ import { pickLandingHeroImage } from "@/lib/blog/landing-images";
 import { getBlogProfileImage } from "@/lib/blog/profile-image";
 import { blogPageJsonLd } from "@/lib/seo";
 import { siteName } from "@/lib/site";
-import {
-  LANDING_HERO_COOKIE,
-  LANDING_HERO_HEADER,
-} from "@/lib/blog/landing-hero-session";
 
 export const metadata: Metadata = {
   title: "블로그",
@@ -36,14 +32,11 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogLandingPage() {
-  const cookieStore = await cookies();
-  const headerStore = await headers();
-  const seed =
-    cookieStore.get(LANDING_HERO_COOKIE)?.value ??
-    headerStore.get(LANDING_HERO_HEADER);
+  // 요청(새로고침)마다 히어로 이미지를 다시 고른다
+  await connection();
 
   const posts = getAllPosts();
-  const heroImageSrc = pickLandingHeroImage(seed);
+  const heroImageSrc = pickLandingHeroImage();
   const profileImageSrc = getBlogProfileImage();
 
   return (
