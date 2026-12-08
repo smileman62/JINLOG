@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { BlogFeaturedPost } from "@/components/blog/blog-featured-post";
-import { BlogRecentPosts } from "@/components/blog/blog-recent-posts";
-import enter from "@/components/blog/blog-enter.module.css";
+import { cookies, headers } from "next/headers";
+import { BlogLanding } from "@/components/blog/landing/blog-landing";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getAllPosts } from "@/lib/blog/data";
+import { pickLandingHeroImage } from "@/lib/blog/landing-images";
+import { getBlogProfileImage } from "@/lib/blog/profile-image";
 import { blogPageJsonLd } from "@/lib/seo";
 import { siteName } from "@/lib/site";
-
-const FEATURED_CAROUSEL_COUNT = 4;
-const RECENT_POSTS_COUNT = 3;
+import {
+  LANDING_HERO_COOKIE,
+  LANDING_HERO_HEADER,
+} from "@/lib/blog/landing-hero-session";
 
 export const metadata: Metadata = {
   title: "블로그",
@@ -34,30 +36,25 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogLandingPage() {
-  const allPosts = getAllPosts();
-  const featuredPosts = allPosts.slice(0, FEATURED_CAROUSEL_COUNT);
-  const featuredSlugs = new Set(featuredPosts.map((post) => post.slug));
-  const recentPosts = allPosts
-    .filter((post) => !featuredSlugs.has(post.slug))
-    .slice(0, RECENT_POSTS_COUNT);
+export default async function BlogLandingPage() {
+  const cookieStore = await cookies();
+  const headerStore = await headers();
+  const seed =
+    cookieStore.get(LANDING_HERO_COOKIE)?.value ??
+    headerStore.get(LANDING_HERO_HEADER);
+
+  const posts = getAllPosts();
+  const heroImageSrc = pickLandingHeroImage(seed);
+  const profileImageSrc = getBlogProfileImage();
 
   return (
-    <div className="mx-auto w-full max-w-[1100px]">
+    <>
       <JsonLd data={blogPageJsonLd()} />
-
-      {featuredPosts.length > 0 ? (
-        <BlogFeaturedPost posts={featuredPosts} />
-      ) : (
-        <p
-          className={`rounded-xl border border-dashed border-zinc-300 px-4 py-16 text-center text-zinc-500 dark:border-zinc-700 dark:text-zinc-400 ${enter.enter}`}
-          style={{ animationDelay: "0.12s" }}
-        >
-          아직 게시된 글이 없습니다.
-        </p>
-      )}
-
-      <BlogRecentPosts posts={recentPosts} />
-    </div>
+      <BlogLanding
+        posts={posts}
+        heroImageSrc={heroImageSrc}
+        profileImageSrc={profileImageSrc}
+      />
+    </>
   );
 }
