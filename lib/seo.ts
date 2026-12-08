@@ -54,8 +54,7 @@ export function blogPageJsonLd() {
     "@id": blogId(),
     url: absoluteUrl("/blog"),
     name: `${siteName} 블로그`,
-    description:
-      "React, Next.js, TypeScript를 다루는 김진성의 기술 블로그.",
+    description: "React, Next.js, TypeScript를 다루는 김진성의 기술 블로그.",
     inLanguage: "ko-KR",
     author: { "@id": personId() },
     isPartOf: { "@id": websiteId() },

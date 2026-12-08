@@ -63,7 +63,11 @@ export function BlogLanding({
               className={`${styles.toolbar} ${enter.enter}`}
               style={{ animationDelay: "0.2s" }}
             >
-              <div className={styles.pills} role="tablist" aria-label="카테고리">
+              <div
+                className={styles.pills}
+                role="tablist"
+                aria-label="카테고리"
+              >
                 {filters.map((key) => {
                   const active = category === key;
                   return (

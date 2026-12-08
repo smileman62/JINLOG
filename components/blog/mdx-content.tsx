@@ -131,10 +131,7 @@ const sharedComponents = {
     />
   ),
   tr: (props: ComponentPropsWithoutRef<"tr">) => (
-    <tr
-      className="even:bg-zinc-50/60 dark:even:bg-zinc-900/30"
-      {...props}
-    />
+    <tr className="even:bg-zinc-50/60 dark:even:bg-zinc-900/30" {...props} />
   ),
   pre: (props: ComponentPropsWithoutRef<"pre">) => <pre {...props} />,
   code: ({

@@ -59,7 +59,10 @@ export function NameSpotlight({ children, className }: NameSpotlightProps) {
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
-      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+      document.documentElement.removeEventListener(
+        "pointerleave",
+        onPointerLeave,
+      );
     };
   }, []);
 

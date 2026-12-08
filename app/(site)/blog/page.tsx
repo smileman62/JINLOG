@@ -29,8 +29,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `블로그 · ${siteName}`,
-    description:
-      "React, Next.js, TypeScript를 다루는 김진성의 기술 블로그.",
+    description: "React, Next.js, TypeScript를 다루는 김진성의 기술 블로그.",
     url: "/blog",
     type: "website",
   },

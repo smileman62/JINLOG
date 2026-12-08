@@ -6,7 +6,11 @@ type BlogHeroProps = {
   postCount: number;
 };
 
-export function BlogHero({ imageSrc, categoryLabel, postCount }: BlogHeroProps) {
+export function BlogHero({
+  imageSrc,
+  categoryLabel,
+  postCount,
+}: BlogHeroProps) {
   return (
     <div className="relative w-full overflow-hidden rounded-sm border border-zinc-200/80 dark:border-zinc-800/80">
       <div className="relative h-36 w-full sm:h-44 md:h-52 lg:h-56">
@@ -30,7 +34,8 @@ export function BlogHero({ imageSrc, categoryLabel, postCount }: BlogHeroProps) 
             {categoryLabel}
           </h1>
           <p className="mt-1 text-sm text-white/90 sm:text-base">
-            이 카테고리 글 <span className="font-semibold text-white">{postCount}</span>개
+            이 카테고리 글{" "}
+            <span className="font-semibold text-white">{postCount}</span>개
           </p>
         </div>
       </div>

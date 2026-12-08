@@ -168,7 +168,9 @@ function parsePost(html, id) {
       : $(".contents_style").first();
 
   const htmlContent = contentRoot.html()?.trim() ?? "";
-  const markdown = sanitizeMarkdown(turndown.turndown(htmlContent || "<p></p>"));
+  const markdown = sanitizeMarkdown(
+    turndown.turndown(htmlContent || "<p></p>"),
+  );
   const plainText = contentRoot.text().replace(/\s+/g, " ").trim();
   const description = summarize(
     $('meta[name="description"]').attr("content") || plainText,

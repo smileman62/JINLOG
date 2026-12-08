@@ -13,7 +13,9 @@ export function HomeHero() {
                 <span className={styles.nameInner}>Frontend Developer</span>
               </span>
               <span className={styles.nameLine}>
-                <NameSpotlight className={`${styles.nameInner} ${styles.nameAccent}`}>
+                <NameSpotlight
+                  className={`${styles.nameInner} ${styles.nameAccent}`}
+                >
                   김진성입니다.
                 </NameSpotlight>
               </span>
@@ -25,7 +27,9 @@ export function HomeHero() {
               <p className={styles.role}>
                 React · Next.js · TypeScript
                 <br />
-                <em className={styles.roleEm}>User-first frontend development</em>
+                <em className={styles.roleEm}>
+                  User-first frontend development
+                </em>
               </p>
             </div>
 
@@ -33,7 +37,10 @@ export function HomeHero() {
               <Link className={styles.heroBtn} href="/blog">
                 블로그 보기 <span className={styles.heroBtnArrow}>→</span>
               </Link>
-              <Link className={`${styles.heroBtn} ${styles.heroBtnOutline}`} href="/projects">
+              <Link
+                className={`${styles.heroBtn} ${styles.heroBtnOutline}`}
+                href="/projects"
+              >
                 프로젝트 보기 <span className={styles.heroBtnArrow}>→</span>
               </Link>
             </div>

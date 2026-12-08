@@ -4,7 +4,9 @@ import { StickerRain } from "@/components/sticker-rain/sticker-rain";
 import styles from "@/components/home/home-profile.module.css";
 
 export function HomeProfile() {
-  const spaceMonoStyle = { fontFamily: "var(--font-space-mono), monospace" } as const;
+  const spaceMonoStyle = {
+    fontFamily: "var(--font-space-mono), monospace",
+  } as const;
 
   return (
     <section
@@ -135,16 +137,22 @@ export function HomeProfile() {
             {"// Stack"}
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5 text-xs md:text-sm lg:text-base">
-            {["React", "Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind", "Axios"].map(
-              (tag) => (
-                <span
-                  key={tag}
-                  className="text-xs lg:text-sm rounded-md border border-white/80 bg-white/60 px-2 py-0.5 font-medium text-zinc-900"
-                >
-                  {tag}
-                </span>
-              ),
-            )}
+            {[
+              "React",
+              "Next.js",
+              "TypeScript",
+              "TanStack Query",
+              "Zustand",
+              "Tailwind",
+              "Axios",
+            ].map((tag) => (
+              <span
+                key={tag}
+                className="text-xs lg:text-sm rounded-md border border-white/80 bg-white/60 px-2 py-0.5 font-medium text-zinc-900"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
         </div>
 
@@ -160,24 +168,44 @@ export function HomeProfile() {
           </div>
           <div className="mt-2 space-y-2">
             <div>
-              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">NOVA</p>
-              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">AI 트렌드 인사이트 플랫폼</p>
+              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">
+                NOVA
+              </p>
+              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">
+                AI 트렌드 인사이트 플랫폼
+              </p>
             </div>
             <div>
-              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">마음모음</p>
-              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">멘탈 헬스케어 서비스</p>
+              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">
+                마음모음
+              </p>
+              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">
+                멘탈 헬스케어 서비스
+              </p>
             </div>
             <div>
-              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">DKaffeine</p>
-              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">RAG 기반 챗봇 통합 관리 플랫폼</p>
+              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">
+                DKaffeine
+              </p>
+              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">
+                RAG 기반 챗봇 통합 관리 플랫폼
+              </p>
             </div>
             <div>
-              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">MCP Hub</p>
-              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">MCP 탐색 · 체험 · 공유 통합 플랫폼</p>
+              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">
+                MCP Hub
+              </p>
+              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">
+                MCP 탐색 · 체험 · 공유 통합 플랫폼
+              </p>
             </div>
             <div>
-              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">퍼퓨온미</p>
-              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">AI 향수 추천 서비스</p>
+              <p className="text-sm font-bold text-zinc-900 md:text-base lg:text-lg">
+                퍼퓨온미
+              </p>
+              <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">
+                AI 향수 추천 서비스
+              </p>
             </div>
           </div>
         </div>
@@ -192,12 +220,22 @@ export function HomeProfile() {
           >
             {"// Education"}
           </div>
-          <p className="mt-2 text-sm font-bold text-zinc-900 md:text-base lg:text-lg">가천대학교</p>
-          <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">소프트웨어학과 · 2026.08 졸업예정</p>
+          <p className="mt-2 text-sm font-bold text-zinc-900 md:text-base lg:text-lg">
+            가천대학교
+          </p>
+          <p className="text-xs text-zinc-700/70 md:text-sm lg:text-base">
+            소프트웨어학과 · 2026.08 졸업예정
+          </p>
           <div className="mt-2 flex items-end gap-1">
-            <span className="text-2xl font-bold leading-none text-zinc-900 md:text-3xl lg:text-4xl">4.10</span>
-            <span className="text-xs text-zinc-700/60 md:text-sm lg:text-base">/ 4.5</span>
-            <span className="ml-auto text-xs tracking-[0.08em] text-zinc-700/60 md:text-sm">GPA</span>
+            <span className="text-2xl font-bold leading-none text-zinc-900 md:text-3xl lg:text-4xl">
+              4.10
+            </span>
+            <span className="text-xs text-zinc-700/60 md:text-sm lg:text-base">
+              / 4.5
+            </span>
+            <span className="ml-auto text-xs tracking-[0.08em] text-zinc-700/60 md:text-sm">
+              GPA
+            </span>
           </div>
         </div>
 
@@ -247,7 +285,9 @@ export function HomeProfile() {
             ✉ Email
           </a>
           <span className="text-white/25">|</span>
-          <span className="text-xs tracking-widest text-white/35 md:text-sm">SEOUL · 2023~</span>
+          <span className="text-xs tracking-widest text-white/35 md:text-sm">
+            SEOUL · 2023~
+          </span>
         </div>
       </div>
     </section>

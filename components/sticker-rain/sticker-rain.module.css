@@ -42,7 +42,8 @@
     transform: translate3d(0, -10vh, 0) rotate(0deg);
   }
   100% {
-    transform: translate3d(var(--drift-x, 0px), 130vh, 0) rotate(var(--spin, 0deg));
+    transform: translate3d(var(--drift-x, 0px), 130vh, 0)
+      rotate(var(--spin, 0deg));
   }
 }
 

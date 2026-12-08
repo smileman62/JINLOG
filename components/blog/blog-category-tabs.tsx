@@ -16,7 +16,11 @@ type BlogCategoryTabsProps = {
 
 export function BlogCategoryTabs({ active }: BlogCategoryTabsProps) {
   return (
-    <div className="flex flex-wrap gap-2" role="tablist" aria-label="블로그 카테고리">
+    <div
+      className="flex flex-wrap gap-2"
+      role="tablist"
+      aria-label="블로그 카테고리"
+    >
       {tabs.map(({ key, query }) => {
         const isActive = active === key;
         const href =

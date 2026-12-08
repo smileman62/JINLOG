@@ -21,8 +21,7 @@ export function getBlogProfileImage(): string {
     .filter((name) => IMAGE_EXT.test(name))
     .sort((a, b) => a.localeCompare(b));
 
-  const preferred =
-    files.find((name) => /^avatar\./i.test(name)) ?? files[0];
+  const preferred = files.find((name) => /^avatar\./i.test(name)) ?? files[0];
 
   return preferred ? `/images/blog/profile/${preferred}` : REPLACE_IMAGE;
 }

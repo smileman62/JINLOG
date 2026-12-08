@@ -1,0 +1,14 @@
+.next
+node_modules
+out
+build
+.velite
+package-lock.json
+public
+content
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg

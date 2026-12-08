@@ -1,8 +1,4 @@
-export type PostCategory =
-  | "react"
-  | "nextjs"
-  | "python"
-  | "retrospective";
+export type PostCategory = "react" | "nextjs" | "python" | "retrospective";
 
 export type BlogCategoryFilter = "all" | PostCategory;
 

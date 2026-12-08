@@ -33,8 +33,6 @@ export function pickLandingHeroImage(seed?: string | null): string {
   }
 
   const parsed = Number.parseInt(seed, 10);
-  const index = Number.isFinite(parsed)
-    ? Math.abs(parsed) % images.length
-    : 0;
+  const index = Number.isFinite(parsed) ? Math.abs(parsed) % images.length : 0;
   return images[index] ?? REPLACE_IMAGE;
 }

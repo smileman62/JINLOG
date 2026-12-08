@@ -69,7 +69,10 @@ function padIndex(index: number) {
   return String(index + 1).padStart(2, "0");
 }
 
-export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
+export function ProjectDetailModal({
+  project,
+  onClose,
+}: ProjectDetailModalProps) {
   const [imageIndex, setImageIndex] = useState(0);
   const images = project.images;
   const imageCount = images.length;

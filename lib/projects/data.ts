@@ -391,8 +391,7 @@ export const projects: Project[] = [
           "사용자 메시지가 있을 때 beforeunload로 이탈 경고를 띄워 실수로 나가기 전 확인하도록 했습니다.",
       },
       {
-        problem:
-          "인증이 필요한 페이지에 미인증 사용자가 접근할 수 있었습니다.",
+        problem: "인증이 필요한 페이지에 미인증 사용자가 접근할 수 있었습니다.",
         solution:
           "ProtectedRoute로 인증 상태를 확인하고 미인증 시 로그인으로 리다이렉트했습니다.",
       },

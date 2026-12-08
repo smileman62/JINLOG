@@ -36,24 +36,19 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `전체 글 · ${siteName}`,
-    description:
-      "React, Next.js, TypeScript를 다루는 김진성의 기술 블로그.",
+    description: "React, Next.js, TypeScript를 다루는 김진성의 기술 블로그.",
     url: "/blog/posts",
     type: "website",
   },
 };
 
-function firstString(
-  value: string | string[] | undefined,
-): string | undefined {
+function firstString(value: string | string[] | undefined): string | undefined {
   if (typeof value === "string") return value;
   if (Array.isArray(value)) return value[0];
   return undefined;
 }
 
-export default async function BlogPostsPage(
-  props: PageProps<"/blog/posts">,
-) {
+export default async function BlogPostsPage(props: PageProps<"/blog/posts">) {
   const searchParams = await props.searchParams;
   const category = parseCategoryFilter(firstString(searchParams.category));
   const requestedPage = parsePage(firstString(searchParams.page));
@@ -75,11 +70,7 @@ export default async function BlogPostsPage(
       />
       <BlogCategoryTabs active={category} />
       <BlogPostList posts={items} />
-      <BlogPagination
-        category={category}
-        page={page}
-        totalPages={totalPages}
-      />
+      <BlogPagination category={category} page={page} totalPages={totalPages} />
     </div>
   );
 }

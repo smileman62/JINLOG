@@ -9,16 +9,17 @@ type BlogPaginationProps = {
   totalPages: number;
 };
 
-export function BlogPagination({ category, page, totalPages }: BlogPaginationProps) {
+export function BlogPagination({
+  category,
+  page,
+  totalPages,
+}: BlogPaginationProps) {
   if (totalPages <= 1) return null;
 
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
-    <nav
-      className="flex justify-center pt-10"
-      aria-label="블로그 페이지"
-    >
+    <nav className="flex justify-center pt-10" aria-label="블로그 페이지">
       <ul className="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
         <li>
           <PaginationLink
@@ -42,7 +43,9 @@ export function BlogPagination({ category, page, totalPages }: BlogPaginationPro
         ))}
         <li>
           <PaginationLink
-            href={page < totalPages ? blogListUrl(category, page + 1) : undefined}
+            href={
+              page < totalPages ? blogListUrl(category, page + 1) : undefined
+            }
             label="다음 페이지"
             disabled={page >= totalPages}
           >

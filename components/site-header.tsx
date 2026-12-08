@@ -174,7 +174,10 @@ export function SiteHeader() {
         </Link>
 
         <div className="flex items-center gap-8 sm:gap-12">
-          <nav className="flex items-center gap-5 sm:gap-10" aria-label="주요 메뉴">
+          <nav
+            className="flex items-center gap-5 sm:gap-10"
+            aria-label="주요 메뉴"
+          >
             {nav.map(({ href, label }) => {
               const active = isNavActive(pathname, href);
               return (

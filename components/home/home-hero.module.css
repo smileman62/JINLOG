@@ -139,7 +139,9 @@
   letter-spacing: -0.01em;
   color: #fff;
   text-decoration: none;
-  transition: background 0.2s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition:
+    background 0.2s,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 :global(.dark) .heroBtn {

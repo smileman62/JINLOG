@@ -74,8 +74,21 @@ function ProjectTagChips({ tags }: { tags: string[] }) {
 function CalendarIcon() {
   return (
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="2" />
-      <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <rect
+        x="3"
+        y="5"
+        width="18"
+        height="16"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path
+        d="M3 10h18M8 3v4M16 3v4"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -226,10 +239,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
             className={`w-full min-w-0 ${enter.enter}`}
             style={{ animationDelay: `${0.1 + index * 0.06}s` }}
           >
-            <ProjectGridCard
-              project={item}
-              onOpen={() => openDetail(index)}
-            />
+            <ProjectGridCard project={item} onOpen={() => openDetail(index)} />
           </div>
         ))}
       </div>
@@ -424,7 +434,10 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
       </div>
 
       {detailOpen ? (
-        <ProjectDetailModal project={project} onClose={() => setDetailOpen(false)} />
+        <ProjectDetailModal
+          project={project}
+          onClose={() => setDetailOpen(false)}
+        />
       ) : null}
     </section>
   );

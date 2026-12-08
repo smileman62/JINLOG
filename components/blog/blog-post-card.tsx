@@ -22,7 +22,9 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
           <div className="mt-[4px] flex flex-wrap items-center gap-[8px] text-[11px] text-zinc-400 dark:text-zinc-500">
             <span>{categoryLabels[post.category]}</span>
             <span aria-hidden>·</span>
-            <time dateTime={post.publishedAt}>{formatDateDot(post.publishedAt)}</time>
+            <time dateTime={post.publishedAt}>
+              {formatDateDot(post.publishedAt)}
+            </time>
           </div>
         </div>
       </Link>

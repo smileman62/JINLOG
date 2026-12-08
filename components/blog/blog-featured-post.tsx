@@ -13,10 +13,18 @@ type BlogFeaturedPostProps = {
   posts: BlogPost[];
 };
 
-const HIGHLIGHT_WORDS = ["React", "Next.js", "TypeScript", "JavaScript"] as const;
+const HIGHLIGHT_WORDS = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "JavaScript",
+] as const;
 
 function TitleWithHighlight({ title }: { title: string }) {
-  const pattern = new RegExp(`(${HIGHLIGHT_WORDS.map(escapeRegExp).join("|")})`, "g");
+  const pattern = new RegExp(
+    `(${HIGHLIGHT_WORDS.map(escapeRegExp).join("|")})`,
+    "g",
+  );
   const parts = title.split(pattern);
 
   return (
@@ -41,8 +49,21 @@ function escapeRegExp(value: string) {
 function CalendarIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <rect
+        x="3"
+        y="5"
+        width="18"
+        height="16"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <path
+        d="M3 10h18M8 3v4M16 3v4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -51,7 +72,12 @@ function ClockIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path
+        d="M12 7v5l3 2"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -85,7 +111,10 @@ function FeaturedMobileCard({
       className="group relative flex min-h-[280px] flex-col overflow-hidden rounded-[28px] bg-[#141414] p-[26px] text-white shadow-[0_12px_40px_rgba(15,15,15,0.14)] transition-[transform,box-shadow] duration-300 active:scale-[0.985] md:hidden"
     >
       <span className="inline-flex w-fit items-center gap-[6px] rounded-full bg-white/[0.06] px-[10px] py-[5px] text-[10px] font-semibold tracking-[0.12em] text-zinc-400 uppercase">
-        <span className="h-[5px] w-[5px] rounded-full bg-[#A78BFA]" aria-hidden />
+        <span
+          className="h-[5px] w-[5px] rounded-full bg-[#A78BFA]"
+          aria-hidden
+        />
         Recent
       </span>
 

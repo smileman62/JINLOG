@@ -32,7 +32,11 @@ function toBlogPosts(): BlogPost[] {
       body: post.body,
     }))
     .sort((a, b) =>
-      a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0,
+      a.publishedAt < b.publishedAt
+        ? 1
+        : a.publishedAt > b.publishedAt
+          ? -1
+          : 0,
     );
 }
 
@@ -50,7 +54,9 @@ export function filterPostsByCategory(
   );
 }
 
-export function parseCategoryFilter(value: string | undefined): BlogCategoryFilter {
+export function parseCategoryFilter(
+  value: string | undefined,
+): BlogCategoryFilter {
   if (
     value === "react" ||
     value === "nextjs" ||
