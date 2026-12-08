@@ -1,43 +1,26 @@
 import type { Metadata } from "next";
+import { Space_Mono, Syne } from "next/font/google";
 import { ThemeProvider } from "@wrksz/themes/next";
 import { SiteHeader } from "@/components/site-header";
-import { DM_Sans, Gaegu, Geist_Mono, Noto_Serif_KR, Space_Mono, Syne } from "next/font/google";
 import { getSiteUrl, siteDescription, siteName } from "@/lib/site";
 import "./globals.css";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+/** 헤더 로고용 — latin + 필요한 weight만 */
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
+  weight: ["800"],
+  display: "swap",
+  preload: true,
 });
 
-const gaegu = Gaegu({
-  variable: "--font-gaegu",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
+/** 헤더 내비용 — latin + 본문 weight만 */
 const spaceMono = Space_Mono({
   variable: "--font-space-mono",
   subsets: ["latin"],
   weight: ["400", "700"],
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["400", "700", "800"],
-});
-
-const notoSerifKr = Noto_Serif_KR({
-  variable: "--font-noto-serif-kr",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -97,7 +80,7 @@ export default async function RootLayout({
     <html
       lang="ko"
       suppressHydrationWarning
-      className={`${geistMono.variable} ${gaegu.variable} ${spaceMono.variable} ${dmSans.variable} ${syne.variable} ${notoSerifKr.variable}`}
+      className={`${syne.variable} ${spaceMono.variable}`}
     >
       <body>
         <ThemeProvider

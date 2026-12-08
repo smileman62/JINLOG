@@ -6,6 +6,17 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* 본문: 로컬 Pretendard. 헤더 Syne·Space Mono는 next/font가 --font-* 로 주입 */
+  --font-pretendard: "Pretendard Variable", Pretendard, ui-sans-serif, system-ui,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+  --font-geist-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-gaegu: var(--font-pretendard);
+  --font-dm-sans: var(--font-pretendard);
+  --font-noto-serif-kr: var(--font-pretendard);
+  /* --font-syne / --font-space-mono: layout의 next/font가 주입 (헤더 전용) */
 }
 
 .dark {
@@ -16,12 +27,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Pretendard Variable", Pretendard, ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo,
-    Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --font-serif: var(--font-noto-serif-kr), "Noto Serif KR", ui-serif, Georgia,
-    "Times New Roman", serif;
+  --font-sans: var(--font-pretendard);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-pretendard);
 }
 
 @layer base {
