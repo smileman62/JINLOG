@@ -39,17 +39,8 @@ export function BlogGiscus() {
 
   if (!config) {
     return (
-      <section
-        aria-labelledby="comments-heading"
-        className="rounded-2xl border border-dashed border-zinc-200 px-4 py-8 text-center dark:border-zinc-800"
-      >
-        <h2
-          id="comments-heading"
-          className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
-        >
-          댓글 · 반응
-        </h2>
-        <p className="mt-2 break-keep text-sm text-zinc-500 dark:text-zinc-400">
+      <section className="rounded-2xl border border-dashed border-zinc-200 px-4 py-8 text-center dark:border-zinc-800">
+        <p className="break-keep text-sm text-zinc-500 dark:text-zinc-400">
           Giscus 환경변수가 아직 설정되지 않았습니다. GitHub Discussions를 켠 뒤{" "}
           <a
             href="https://giscus.app"
@@ -69,13 +60,7 @@ export function BlogGiscus() {
     mounted && resolvedTheme === "dark" ? "noborder_dark" : "noborder_light";
 
   return (
-    <section aria-labelledby="comments-heading" className="space-y-4">
-      <h2
-        id="comments-heading"
-        className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
-      >
-        댓글 · 반응
-      </h2>
+    <section aria-label="댓글">
       <Giscus
         id="blog-giscus"
         repo={config.repo}

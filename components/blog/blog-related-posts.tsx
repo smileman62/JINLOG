@@ -12,12 +12,12 @@ export function BlogRelatedPosts({ posts }: BlogRelatedPostsProps) {
   if (posts.length === 0) return null;
 
   return (
-    <section aria-labelledby="related-posts-heading" className="space-y-4">
+    <section aria-labelledby="other-posts-heading" className="space-y-4">
       <h2
-        id="related-posts-heading"
+        id="other-posts-heading"
         className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
       >
-        관련 글
+        다른 글
       </h2>
 
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
