@@ -1,4 +1,4 @@
-import { inferCategory } from "./category";
+import { hasCategoryTag, inferCategory, normalizeTags } from "./category";
 import { readVelitePosts } from "./posts-source";
 import type { BlogCategoryFilter, BlogPost } from "./types";
 
@@ -12,7 +12,7 @@ function toBlogPosts(): BlogPost[] {
       slug: post.slug,
       title: post.title,
       description: post.description,
-      tags: post.tags,
+      tags: normalizeTags(post.tags),
       cover: post.cover,
       category: inferCategory(post.tags),
       publishedAt: post.date,
@@ -36,9 +36,7 @@ export function filterPostsByCategory(
   filter: BlogCategoryFilter,
 ): BlogPost[] {
   if (filter === "all") return posts;
-  return posts.filter((post) =>
-    post.tags.some((tag) => tag.toLowerCase() === filter),
-  );
+  return posts.filter((post) => hasCategoryTag(post.tags, filter));
 }
 
 export function parseCategoryFilter(

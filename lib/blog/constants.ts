@@ -7,7 +7,7 @@ export const categoryLabels: Record<BlogCategoryFilter, string> = {
   react: "React",
   nextjs: "Next.js",
   python: "Python",
-  retrospective: "프로젝트 회고",
+  retrospective: "회고",
 };
 
 /** 카테고리별 16:4 히어로 배경 (Unsplash, object-cover로 크롭) */

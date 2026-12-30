@@ -22,7 +22,7 @@ import {
 import { MarkdownPreview } from "@/components/blog/write/markdown-preview";
 import type { WysiwygMarkdownEditorHandle } from "@/components/blog/write/wysiwyg-markdown-editor";
 import { SafeImage } from "@/components/ui/safe-image";
-import { inferCategory } from "@/lib/blog/category";
+import { inferCategory, normalizeTags } from "@/lib/blog/category";
 import {
   DraftSync,
   draftErrorMessage,
@@ -450,7 +450,10 @@ export function BlogWriteStudio({ storage }: { storage: DraftStorageKind }) {
     };
   }, [storage]);
 
-  const tags = useMemo(() => parseTagList(draft?.tags ?? ""), [draft?.tags]);
+  const tags = useMemo(
+    () => normalizeTags(parseTagList(draft?.tags ?? "")),
+    [draft?.tags],
+  );
   const previewPost: BlogPost | null = draft
     ? {
         slug: draft.slug.trim() || slugifyTitle(draft.title),
