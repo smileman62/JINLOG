@@ -63,6 +63,12 @@ const nextConfig: NextConfig = {
         destination: "/blog/posts/:slug",
         permanent: true,
       },
+      {
+        // 한글 경로는 인코딩된 형태로 비교된다.
+        source: encodeURI("/blog/posts/2026년을-회고하며"),
+        destination: "/blog/posts/2026-in-review",
+        permanent: true,
+      },
     ];
   },
 };
