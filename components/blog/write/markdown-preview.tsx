@@ -9,6 +9,7 @@ import remarkGfm from "remark-gfm";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { loosenColumnsMarkdown } from "@/lib/blog/columns";
 import rehypeImageBreaks from "@/lib/blog/rehype-image-breaks";
+import rehypeKeepCodeMeta from "@/lib/blog/rehype-keep-code-meta";
 import remarkBlogEmbeds from "@/lib/blog/remark-blog-embeds";
 import jinlogDark from "@/lib/shiki/jinlog-dark.json";
 import jinlogLight from "@/lib/shiki/jinlog-light.json";
@@ -24,6 +25,7 @@ export function MarkdownPreview({ source }: MarkdownPreviewProps) {
     <MarkdownHooks
       remarkPlugins={[remarkGfm, remarkBreaks, remarkBlogEmbeds]}
       rehypePlugins={[
+        rehypeKeepCodeMeta,
         rehypeRaw,
         rehypeImageBreaks,
         [

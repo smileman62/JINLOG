@@ -2,8 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineCollection, defineConfig, s } from "velite";
 import rehypePrettyCode from "rehype-pretty-code";
+import rehypeRaw from "rehype-raw";
 import remarkBreaks from "remark-breaks";
 import rehypeImageBreaks from "./lib/blog/rehype-image-breaks";
+import rehypeImageSize from "./lib/blog/rehype-image-size";
+import rehypeKeepCodeMeta from "./lib/blog/rehype-keep-code-meta";
 import remarkBlogEmbeds from "./lib/blog/remark-blog-embeds";
 
 const jinlogLight = JSON.parse(
@@ -45,10 +48,15 @@ export default defineConfig({
     clean: false,
   },
   mdx: {
+    // 편집기·미리보기와 같이 일반 마크다운으로 해석한다. 출력은 그대로 React 코드다.
+    format: "md",
     // 한 번 줄바꿈 → <br>, 빈 줄 → 새 <p>
     remarkPlugins: [remarkBreaks, remarkBlogEmbeds],
     rehypePlugins: [
+      rehypeKeepCodeMeta,
+      rehypeRaw,
       rehypeImageBreaks,
+      rehypeImageSize,
       [
         rehypePrettyCode,
         {

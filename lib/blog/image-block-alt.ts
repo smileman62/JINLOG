@@ -3,6 +3,8 @@
 export type BlogImageAlt = {
   alt: string;
   ratio: number;
+  /** 편집기가 크기 비율을 기록한 이미지인지 */
+  sized: boolean;
 };
 
 const DEFAULT_RATIO = 1;
@@ -22,6 +24,7 @@ export function parseBlogImageAlt(value: string): BlogImageAlt {
     return {
       alt: "",
       ratio: written === null ? DEFAULT_RATIO : Number(written),
+      sized: true,
     };
   }
 
@@ -29,9 +32,32 @@ export function parseBlogImageAlt(value: string): BlogImageAlt {
   if (index !== -1) {
     const suffix = value.slice(index + 1);
     if (WRITTEN_RATIO.test(suffix) && formatRatio(Number(suffix)) !== null) {
-      return { alt: value.slice(0, index), ratio: Number(suffix) };
+      return {
+        alt: value.slice(0, index),
+        ratio: Number(suffix),
+        sized: true,
+      };
     }
   }
 
-  return { alt: value, ratio: DEFAULT_RATIO };
+  return { alt: value, ratio: DEFAULT_RATIO, sized: false };
+}
+
+const UPLOADED_IMAGE =
+  /^\/images\/blog\/[^/]+\/\d{8}-\d{6}-[\w-]*\.(?:png|jpg|webp|gif)$/;
+
+/** 편집기에서 올린 이미지는 비율이 생략돼 있어도 편집기 규칙을 따른다. */
+export function isUploadedBlogImage(src: string) {
+  return UPLOADED_IMAGE.test(src);
+}
+
+/**
+ * 편집기와 같은 너비를 구한다.
+ * 원본 너비와 본문 너비 중 작은 값에 비율을 곱한다.
+ */
+export function blogImageWidth(ratio: number, naturalWidth?: number) {
+  const relative = `${Number((ratio * 100).toFixed(2))}%`;
+  if (!naturalWidth) return relative;
+  const absolute = `${Number((naturalWidth * ratio).toFixed(2))}px`;
+  return `min(${absolute}, ${relative})`;
 }

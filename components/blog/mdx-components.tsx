@@ -1,6 +1,10 @@
 import type { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
-import { parseBlogImageAlt } from "@/lib/blog/image-block-alt";
+import { BlogSizedImage } from "@/components/blog/blog-sized-image";
+import {
+  isUploadedBlogImage,
+  parseBlogImageAlt,
+} from "@/lib/blog/image-block-alt";
 import { youtubeEmbedSrc } from "@/lib/blog/youtube";
 
 function classNames(className?: string, extra?: { class?: string } | null) {
@@ -253,26 +257,54 @@ export const mdxComponents = {
       />
     );
   },
-  img: ({ src, alt, className }: ComponentPropsWithoutRef<"img">) => {
+  img: ({
+    src,
+    alt,
+    className,
+    title,
+    width,
+    height,
+  }: ComponentPropsWithoutRef<"img">) => {
     if (typeof src !== "string" || src.length === 0) return null;
     const parsed = parseBlogImageAlt(typeof alt === "string" ? alt : "");
     const inGallery =
       typeof className === "string" &&
       className.includes("jinlog-gallery__img");
     const widthPercent = Math.min(Math.max(parsed.ratio, 0.1), 1) * 100;
+    // 편집기는 이미지 캡션을 title에 저장한다.
+    const caption = inGallery ? "" : (title?.trim() ?? "");
+    const imageClass = inGallery
+      ? "block aspect-square h-full w-full rounded-sm object-cover"
+      : `mx-auto ${caption ? "mt-6 mb-2" : "my-6"} block h-auto max-w-full rounded-sm border border-zinc-200 dark:border-zinc-800`;
+    const image =
+      !inGallery && (parsed.sized || isUploadedBlogImage(src)) ? (
+        <BlogSizedImage
+          src={src}
+          alt={parsed.alt}
+          ratio={parsed.ratio}
+          naturalWidth={Number(width) || undefined}
+          naturalHeight={Number(height) || undefined}
+          className={imageClass}
+        />
+      ) : (
+        // 미리보기·게시 본문 이미지는 외부 URL이 많아 일반 img로 맞춘다
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt={parsed.alt}
+          style={inGallery ? undefined : { width: `${widthPercent}%` }}
+          className={imageClass}
+        />
+      );
+    if (!caption) return image;
+    // 이미지는 <p> 안에 있으므로 <figure> 대신 <span>을 쓴다.
     return (
-      // 미리보기·게시 본문 이미지는 외부 URL이 많아 일반 img로 맞춘다
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={src}
-        alt={parsed.alt}
-        style={inGallery ? undefined : { width: `${widthPercent}%` }}
-        className={
-          inGallery
-            ? "block aspect-square h-full w-full rounded-sm object-cover"
-            : "mx-auto my-6 block h-auto max-w-full rounded-sm border border-zinc-200 dark:border-zinc-800"
-        }
-      />
+      <>
+        {image}
+        <span className="mb-6 block text-center text-[0.95rem] leading-6 font-medium text-zinc-500 dark:text-zinc-400">
+          {caption}
+        </span>
+      </>
     );
   },
   del: (props: ComponentPropsWithoutRef<"del">) => (
