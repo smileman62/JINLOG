@@ -1,5 +1,7 @@
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 @import "tailwindcss";
+/* 초안을 저장할 때마다 개발 서버가 CSS를 다시 만들지 않게 한다. */
+@source not "../content/drafts";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -63,6 +65,34 @@
 
 *::-webkit-scrollbar {
   display: none;
+}
+
+.jinlog-align-center {
+  text-align: center;
+}
+
+.jinlog-align-right {
+  text-align: right;
+}
+
+p:has(img) + p:has(> em:only-child),
+.jinlog-gallery + p:has(> em:only-child),
+.jinlog-columns + p:has(> em:only-child) {
+  color: #71717a;
+  font-weight: 500;
+}
+
+p:has(img) + p:has(> em:only-child) em,
+.jinlog-gallery + p:has(> em:only-child) em,
+.jinlog-columns + p:has(> em:only-child) em {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.dark p:has(img) + p:has(> em:only-child),
+.dark .jinlog-gallery + p:has(> em:only-child),
+.dark .jinlog-columns + p:has(> em:only-child) {
+  color: #a1a1aa;
 }
 
 /* MDX code blocks — Shiki dual theme (.dark class) */

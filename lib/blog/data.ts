@@ -1,22 +1,9 @@
+import { inferCategory } from "./category";
 import { readVelitePosts } from "./posts-source";
-import type { BlogCategoryFilter, BlogPost, PostCategory } from "./types";
+import type { BlogCategoryFilter, BlogPost } from "./types";
 
 export { categoryHeroImage, categoryLabels, POSTS_PER_PAGE } from "./constants";
-
-const CATEGORY_PRIORITY: PostCategory[] = [
-  "retrospective",
-  "python",
-  "nextjs",
-  "react",
-];
-
-function inferCategory(tags: string[]): PostCategory {
-  const loweredTags = new Set(tags.map((tag) => tag.toLowerCase()));
-  const matched = CATEGORY_PRIORITY.find((category) =>
-    loweredTags.has(category),
-  );
-  return matched ?? "react";
-}
+export { inferCategory } from "./category";
 
 function toBlogPosts(): BlogPost[] {
   return readVelitePosts()

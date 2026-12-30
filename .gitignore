@@ -31,6 +31,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# 글쓰기 초안 (공개 저장소에 올라가지 않게 한다)
+/content/drafts/
+
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example

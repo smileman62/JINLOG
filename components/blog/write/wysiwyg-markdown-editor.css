@@ -1,0 +1,305 @@
+.jinlog-wysiwyg .milkdown {
+  --crepe-color-background: transparent;
+  --crepe-color-surface: #ffffff;
+  --crepe-color-surface-low: #f4f4f5;
+  --crepe-color-on-background: #3f3f46;
+  --crepe-color-on-surface: #3f3f46;
+  --crepe-color-on-surface-variant: #52525b;
+  --crepe-color-outline: #a1a1aa;
+  --crepe-color-hover: #f4f4f5;
+  --crepe-color-selected: #e4e4e7;
+  --crepe-color-secondary: #e4e4e7;
+  --crepe-font-default: var(--font-pretendard);
+  --crepe-font-title: var(--font-pretendard);
+  background: transparent;
+  box-shadow: none;
+}
+
+.dark .jinlog-wysiwyg .milkdown {
+  --crepe-color-surface: #18181b;
+  --crepe-color-surface-low: #27272a;
+  --crepe-color-on-background: #d4d4d8;
+  --crepe-color-on-surface: #d4d4d8;
+  --crepe-color-on-surface-variant: #a1a1aa;
+  --crepe-color-outline: #71717a;
+  --crepe-color-hover: #27272a;
+  --crepe-color-selected: #3f3f46;
+  --crepe-color-secondary: #3f3f46;
+  --crepe-color-primary: #d4d4d8;
+}
+
+.jinlog-wysiwyg .ProseMirror {
+  padding: 0;
+  outline: none;
+}
+
+/* 인용문은 position: relative라서, 문서 앞에 그려지는 가상 커서를 배경이 가린다. */
+.jinlog-wysiwyg .ProseMirror .prosemirror-virtual-cursor {
+  z-index: 2;
+}
+
+.jinlog-wysiwyg .ProseMirror h1 {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.jinlog-wysiwyg .ProseMirror h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.875rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.jinlog-wysiwyg .ProseMirror h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.875rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.jinlog-wysiwyg .ProseMirror h4 {
+  margin-top: 1rem;
+  margin-bottom: 0.875rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.jinlog-wysiwyg .ProseMirror p {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.75rem;
+  color: #3f3f46;
+}
+
+.jinlog-wysiwyg .ProseMirror .jinlog-align-center {
+  text-align: center;
+}
+
+.jinlog-wysiwyg .ProseMirror .jinlog-align-right {
+  text-align: right;
+}
+
+.dark .jinlog-wysiwyg .ProseMirror p {
+  color: #d4d4d8;
+}
+
+.jinlog-wysiwyg .milkdown .milkdown-image-block > .caption-input,
+.jinlog-wysiwyg .ProseMirror p:has(img) + p:has(> em:only-child),
+.jinlog-wysiwyg .milkdown-image-block + p:has(> em:only-child),
+.jinlog-wysiwyg .jinlog-gallery-block + p:has(> em:only-child),
+.jinlog-wysiwyg .jinlog-columns-block + p:has(> em:only-child) {
+  color: #71717a;
+  font-weight: 500;
+}
+
+.jinlog-wysiwyg .ProseMirror p:has(img) + p:has(> em:only-child) em,
+.jinlog-wysiwyg .milkdown-image-block + p:has(> em:only-child) em,
+.jinlog-wysiwyg .jinlog-gallery-block + p:has(> em:only-child) em,
+.jinlog-wysiwyg .jinlog-columns-block + p:has(> em:only-child) em {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.dark .jinlog-wysiwyg .milkdown .milkdown-image-block > .caption-input,
+.dark .jinlog-wysiwyg .ProseMirror p:has(img) + p:has(> em:only-child),
+.dark .jinlog-wysiwyg .milkdown-image-block + p:has(> em:only-child),
+.dark .jinlog-wysiwyg .jinlog-gallery-block + p:has(> em:only-child),
+.dark .jinlog-wysiwyg .jinlog-columns-block + p:has(> em:only-child) {
+  color: #a1a1aa;
+}
+
+.jinlog-wysiwyg
+  .milkdown
+  .milkdown-list-item-block
+  li
+  .label-wrapper
+  svg:has(circle) {
+  fill: #3f3f46;
+}
+
+.dark
+  .jinlog-wysiwyg
+  .milkdown
+  .milkdown-list-item-block
+  li
+  .label-wrapper
+  svg:has(circle) {
+  fill: #d4d4d8;
+}
+
+.jinlog-wysiwyg .ProseMirror img {
+  margin: 1.5rem 0;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.125rem;
+  border: 1px solid #e4e4e7;
+}
+
+.jinlog-wysiwyg .milkdown .milkdown-image-block > .image-wrapper img {
+  margin: 0;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.dark .jinlog-wysiwyg .ProseMirror img {
+  border-color: #27272a;
+}
+
+.jinlog-wysiwyg .ProseMirror blockquote {
+  margin: 1.5rem 0;
+  border-left: 4px solid rgb(14 165 233 / 0.7);
+  background: #fafafa;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+}
+
+.dark .jinlog-wysiwyg .ProseMirror blockquote {
+  background: rgb(24 24 27 / 0.5);
+}
+
+.jinlog-wysiwyg .ProseMirror blockquote p,
+.jinlog-wysiwyg .ProseMirror blockquote ul,
+.jinlog-wysiwyg .ProseMirror blockquote ol {
+  margin: 0;
+}
+
+.jinlog-wysiwyg .milkdown-slash-menu,
+.jinlog-wysiwyg .milkdown-toolbar,
+.jinlog-wysiwyg .milkdown-link-preview > .link-preview,
+.jinlog-wysiwyg .milkdown-link-edit > .link-edit,
+.jinlog-wysiwyg .milkdown-code-block .list-wrapper {
+  background: var(--crepe-color-surface);
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.dark .jinlog-wysiwyg .milkdown-slash-menu,
+.dark .jinlog-wysiwyg .milkdown-toolbar,
+.dark .jinlog-wysiwyg .milkdown-link-preview > .link-preview,
+.dark .jinlog-wysiwyg .milkdown-link-edit > .link-edit,
+.dark .jinlog-wysiwyg .milkdown-code-block .list-wrapper {
+  border-color: #3f3f46;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.jinlog-wysiwyg .milkdown-code-block {
+  margin: 1.25rem 0;
+  border: 1px solid #e4e4e7;
+  border-radius: 0.5rem;
+  background: #fafafa;
+}
+
+.dark .jinlog-wysiwyg .milkdown-code-block {
+  border-color: #27272a;
+  background: #09090b;
+}
+
+.jinlog-wysiwyg .jinlog-columns-block {
+  margin: 1.5rem 0;
+}
+
+.jinlog-wysiwyg .jinlog-columns-block__bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.4rem;
+}
+
+.jinlog-wysiwyg .jinlog-columns-block__bar button,
+.jinlog-wysiwyg .jinlog-youtube-block__remove,
+.jinlog-wysiwyg .jinlog-youtube-block__form button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: #52525b;
+  font: inherit;
+}
+
+.jinlog-wysiwyg .jinlog-columns-block__bar button {
+  font-size: 0.75rem;
+  color: #71717a;
+}
+
+.jinlog-wysiwyg .jinlog-columns-block__grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.jinlog-wysiwyg .jinlog-columns-block__grid[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.jinlog-wysiwyg .jinlog-columns-block__grid[data-cols="2"],
+.jinlog-wysiwyg .jinlog-columns-block__grid:not([data-cols="3"]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jinlog-wysiwyg .jinlog-column-block {
+  min-width: 0;
+  min-height: 6rem;
+  border: 1px dashed #d4d4d8;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+}
+
+.dark .jinlog-wysiwyg .jinlog-column-block {
+  border-color: #3f3f46;
+}
+
+.jinlog-wysiwyg .jinlog-column-block .milkdown-image-block {
+  margin: 0.25rem 0;
+}
+
+.jinlog-wysiwyg .jinlog-youtube-block__remove {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  border-radius: 999px;
+  background: rgb(24 24 27 / 0.72);
+  padding: 0.15rem 0.5rem;
+  color: #fafafa;
+  font-size: 0.75rem;
+}
+
+.jinlog-wysiwyg .jinlog-youtube-block {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.jinlog-wysiwyg .jinlog-youtube-block iframe,
+.jinlog-youtube {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0.125rem;
+  background: #09090b;
+}
+
+.jinlog-wysiwyg .jinlog-youtube-block__form {
+  display: flex;
+  gap: 0.5rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.dark .jinlog-wysiwyg .jinlog-youtube-block__form {
+  border-color: #3f3f46;
+}
+
+.jinlog-wysiwyg .jinlog-youtube-block__form input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.jinlog-wysiwyg .jinlog-youtube-block__form button {
+  color: #0369a1;
+}

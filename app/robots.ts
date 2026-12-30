@@ -8,6 +8,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/blog/write"],
     },
     sitemap: `${siteOrigin}/sitemap.xml`,
     host: siteOrigin,

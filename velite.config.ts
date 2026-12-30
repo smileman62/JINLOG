@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { defineCollection, defineConfig, s } from "velite";
 import rehypePrettyCode from "rehype-pretty-code";
 import remarkBreaks from "remark-breaks";
+import rehypeImageBreaks from "./lib/blog/rehype-image-breaks";
+import remarkBlogEmbeds from "./lib/blog/remark-blog-embeds";
 
 const jinlogLight = JSON.parse(
   readFileSync(join(process.cwd(), "lib/shiki/jinlog-light.json"), "utf-8"),
@@ -44,8 +46,9 @@ export default defineConfig({
   },
   mdx: {
     // 한 번 줄바꿈 → <br>, 빈 줄 → 새 <p>
-    remarkPlugins: [remarkBreaks],
+    remarkPlugins: [remarkBreaks, remarkBlogEmbeds],
     rehypePlugins: [
+      rehypeImageBreaks,
       [
         rehypePrettyCode,
         {
